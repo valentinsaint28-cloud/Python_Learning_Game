@@ -8,10 +8,12 @@ from states.dialogue import DialogueState
 from states.task_menu import TaskMenuState
 from ui import draw_panel
 
+MAP_ROOT = "assets/map/"
+
 # Every map of the game: file + camera zoom
 MAPS = {
-    "world": {"file": "carte.tmx", "zoom": 1.5},
-    "house": {"file": "house.tmx", "zoom": 1.5},
+    "world": {"file": MAP_ROOT + "carte.tmx", "zoom": 1.5},
+    "house": {"file": MAP_ROOT + "house.tmx", "zoom": 1.5},
 }
 
 # Doors: name of the trigger object in Tiled -> (destination map, spawn object in that map)

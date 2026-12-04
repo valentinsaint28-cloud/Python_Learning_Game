@@ -16,7 +16,7 @@ class PypadState(State):
         self.task = task
         self.checker = CodeChecker()
         screen = game.screen
-        assets = game.base_dir / "assets"   # not Path(__file__): this file is in states/
+        assets = game.base_dir / "assets" / "pypad"  # not Path(__file__): this file is in states/
 
         load = lambda name: pygame.image.load(str(assets / name)).convert_alpha()
         self.bg = load("bg.webp")
@@ -38,7 +38,7 @@ class PypadState(State):
         self.output_rect = pygame.Rect(0, 0, 200, 275)
         self.output_rect.midbottom = (self.panel.x + 416, self.panel.y + 357)
 
-        font_path = str(assets / "PixelFont.ttf")
+        font_path = str("assets/PixelFont.ttf")
         font = pygame.font.Font(font_path, 24)
         font.set_bold(True)
         self.code_font = pygame.font.Font(font_path, 16)

@@ -26,6 +26,10 @@ class Game:
         self.states = []
         self.push_state(ExploringState(self))
 
+        pygame.mixer.init()  # souvent déjà fait par pygame.init()
+        pygame.mixer.music.load("assets/music/theme.mp3")
+        pygame.mixer.music.set_volume(0.05)   # 0.0 à 1.0
+        pygame.mixer.music.play(-1) 
     # ---------- data ----------
     def load_tasks(self):
         with open(self.base_dir / "tasks.json", encoding="utf-8") as f:

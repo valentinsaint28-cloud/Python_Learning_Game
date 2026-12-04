@@ -1,12 +1,10 @@
-import io
-import contextlib
 
 import pygame
 
 from code_editor import CodeEditor
 from states.base import State
-from ui import wrap_text
-
+from code_checker import CodeChecker
+from ui import wrap_text,draw_panel
 
 class PypadState(State):
     """The PyPad coding window, opened over the frozen map."""
@@ -16,8 +14,9 @@ class PypadState(State):
     def __init__(self, game, task):
         super().__init__(game)
         self.task = task
+        self.checker = CodeChecker()
         screen = game.screen
-        assets = game.base_dir / "assets"   # not Path(__file__): this file is in states/
+        assets = game.base_dir / "assets" / "pypad"  # not Path(__file__): this file is in states/
 
         load = lambda name: pygame.image.load(str(assets / name)).convert_alpha()
         self.bg = load("bg.webp")
@@ -39,7 +38,7 @@ class PypadState(State):
         self.output_rect = pygame.Rect(0, 0, 200, 275)
         self.output_rect.midbottom = (self.panel.x + 416, self.panel.y + 357)
 
-        font_path = str(assets / "PixelFont.ttf")
+        font_path = str("assets/PixelFont.ttf")
         font = pygame.font.Font(font_path, 24)
         font.set_bold(True)
         self.code_font = pygame.font.Font(font_path, 16)
@@ -54,26 +53,31 @@ class PypadState(State):
 
         self.output = ""
         self.hints_shown = 0
+        self.show_lesson = False
+        self.task_rect = pygame.Rect(self.panel.x, self.panel.bottom + 8, self.panel.width, 80)
+        self.lesson_rect = pygame.Rect(self.panel.x + 20, self.panel.y + 50, self.panel.width - 40, 330)
 
         self.overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         self.overlay.fill((0, 0, 0, 150))
 
     # ---------- running the player's code ----------
     def run_code(self):
-        buffer = io.StringIO()
-        try:
-            with contextlib.redirect_stdout(buffer):
-                exec(self.editor.text, {})
-        except Exception as e:
-            self.output = buffer.getvalue() + f"{type(e).__name__}: {e}"
+        result = self.checker.check(self.editor.text, self.task)
+
+        if result.ok:
+            self.game.completed.add(self.task["id"])
+            self.output = result.output + "\nCorrect! Close PyPad to continue."
             return
 
-        result = buffer.getvalue()
-        if result.strip() == self.task["expected_output"].strip():
-            self.game.completed.add(self.task["id"])
-            self.output = result + "\nCorrect! Close PyPad to continue."
+        # Build a friendly error message
+        lines = []
+        if result.output:
+            lines.append(result.output.rstrip())
+        if result.line:
+            lines.append(f"Line {result.line}: {result.message}")
         else:
-            self.output = result + "\nNot quite, try again!"
+            lines.append(result.message)
+        self.output = "\n".join(lines)
 
     def show_next_hint(self):
         hints = self.task["hints"]
@@ -85,6 +89,8 @@ class PypadState(State):
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self.game.pop_state()
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_F2:
+            self.show_lesson = not self.show_lesson
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_F1:
             self.show_next_hint()
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -92,7 +98,7 @@ class PypadState(State):
                 self.game.pop_state()
             elif self.run_button.collidepoint(event.pos):
                 self.run_code()
-        else:
+        elif not self.show_lesson:
             self.editor.handle_event(event)
 
     def update(self, dt):
@@ -116,3 +122,52 @@ class PypadState(State):
             screen.blit(self.code_font.render(line, True, (255, 255, 255)),
                         (self.output_rect.left + 6, y))
             y += self.code_font.get_linesize()
+        self.draw_task_bar(screen)
+        if self.show_lesson:
+            self.draw_lesson(screen)
+
+    def draw_task_bar(self, screen):
+        draw_panel(screen, self.task_rect)
+        x = self.task_rect.x + 12
+        y = self.task_rect.y + 8
+
+        name = self.code_font.render(self.task["name"], True, (255, 220, 120))
+        screen.blit(name, (x, y))
+        y += self.code_font.get_linesize() + 2
+
+        goal = "Goal: " + self.task["objective"]
+        for line in wrap_text(goal, self.code_font, self.task_rect.width - 24):
+            if y > self.task_rect.bottom - 24:
+                break
+            screen.blit(self.code_font.render(line, True, (240, 240, 240)), (x, y))
+            y += self.code_font.get_linesize()
+
+        keys = self.code_font.render("F1 Hint    F2 Lesson", True, (160, 160, 180))
+        screen.blit(keys, keys.get_rect(bottomright=(self.task_rect.right - 12,
+                                                     self.task_rect.bottom - 6)))
+
+    def draw_lesson(self, screen):
+        draw_panel(screen, self.lesson_rect)
+        x = self.lesson_rect.x + 14
+        y = self.lesson_rect.y + 12
+        width = self.lesson_rect.width - 28
+        step = self.code_font.get_linesize()
+
+        for label, key in (("Story", "story"), ("Lesson", "lesson")):
+            screen.blit(self.code_font.render(label, True, (120, 200, 255)), (x, y))
+            y += step
+            for line in wrap_text(self.task[key], self.code_font, width):
+                screen.blit(self.code_font.render(line, True, (230, 230, 230)), (x, y))
+                y += step
+            y += 8
+
+        # The example is drawn line by line: wrap_text would destroy the indentation
+        screen.blit(self.code_font.render("Example", True, (120, 200, 255)), (x, y))
+        y += step
+        for line in self.task["example"].split("\n"):
+            screen.blit(self.code_font.render(line, True, (200, 255, 200)), (x, y))
+            y += step
+
+        close = self.code_font.render("F2 - close", True, (160, 160, 180))
+        screen.blit(close, close.get_rect(bottomright=(self.lesson_rect.right - 12,
+                                                       self.lesson_rect.bottom - 8)))

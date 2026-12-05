@@ -1,22 +1,28 @@
 import pygame
+import animation
 
 
-class Player(pygame.sprite.Sprite):
+class Player(animation.AnimateSprite):
 
     def __init__(self, x, y):
-        super().__init__()
-        self.sprite_sheet = pygame.image.load('assets/map/Player.png')
+        super().__init__("Player")
         self.image = self.get_image(0, 0)
-        self.image.set_colorkey([0,0,0])
         self.rect = self.image.get_rect()
-        self.position =[x, y]
-        self.images = {
-            'down' : self.get_image(0, 0),
-            'left' : self.get_image(0, 32),
-            'right' : self.get_image(0, 64),
-            'up' : self.get_image(0, 96)
+        self.position = [x, y]
+
+        # 3 frames par direction : [pas gauche, debout, pas droit]
+        rows = {'down': 0, 'left': 32, 'right': 64, 'up': 96}
+        self.animations = {
+            name: [self.get_image(col, row) for col in (0, 32, 64)]
+            for name, row in rows.items()
         }
-        self.feet = pygame.Rect(0,0,self.rect.width * 0.5, 12)
+
+        self.direction = 'down'
+        self.walk_cycle = [1, 0, 1, 2]   # debout -> pas -> debout -> autre pas
+        self.anim_delay = 8              # nb de updates par frame (plus grand = plus lent)
+        self.anim_counter = 0
+
+        self.feet = pygame.Rect(0, 0, self.rect.width * 0.5, 12)
         self.old_position = self.position.copy()
         self.speed = 2
 
@@ -24,28 +30,39 @@ class Player(pygame.sprite.Sprite):
         self.old_position = self.position.copy()
 
     def change_animation(self, name):
-        self.image = self.images[name]
-        self.image.set_colorkey([0,0,0])
+        # on change juste la direction, l'image est choisie dans update()
+        self.direction = name
 
     def move_right(self):
-        self.position[0]+=self.speed
+        self.position[0] += self.speed
+
     def move_left(self):
-        self.position[0]-=self.speed
+        self.position[0] -= self.speed
+
     def move_up(self):
-        self.position[1]-=self.speed
+        self.position[1] -= self.speed
+
     def move_down(self):
-        self.position[1]+=self.speed
+        self.position[1] += self.speed
+
+    def animate(self):
+        frames = self.animations[self.direction]
+        if self.position != self.old_position:      # le joueur bouge
+            self.anim_counter += 1
+            step = (self.anim_counter // self.anim_delay) % len(self.walk_cycle)
+            self.image = frames[self.walk_cycle[step]]
+        else:                                       # à l'arrêt : pose debout
+            self.anim_counter = 0
+            self.image = frames[1]
 
     def update(self):
         self.rect.topleft = self.position
         self.feet.midbottom = self.rect.midbottom
+        self.animate()
 
     def move_back(self):
         self.position = self.old_position.copy()
         self.rect.topleft = self.position
         self.feet.midbottom = self.rect.midbottom
 
-    def get_image(self, x, y):
-        image = pygame.Surface([32, 32])
-        image.blit(self.sprite_sheet, (0,0), (x,y,32,32))
-        return image
+    # get_image est maintenant hérité de AnimateSprite

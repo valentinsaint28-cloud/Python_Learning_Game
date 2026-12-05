@@ -6,135 +6,126 @@
       "id": 1,
       "name": "The Welcome Sign",
       "npc": "Pip",
+      "location": "At the village entrance, by the welcome sign.",
       "concept": "print",
       "notleveled": "",
-      "story": "Pip is trying to fix the village welcome sign, but it no longer displays a message. Help him print a greeting.",
-      "lesson": "print() displays text on the screen. Put text inside quotation marks and parentheses.",
+      "story": "Pip is trying to fix the village welcome sign. The sign is blank, and he needs your help to display a greeting.",
+      "lesson": "print() displays text on the screen. Put the text inside quotation marks and parentheses.",
       "example": "print(\"Hello!\")",
-      "objective": "Print Welcome to Syntax Meadow!",
+      "objective": "Print 'Welcome to Syntax Meadow!'",
       "starter_code": "",
       "solution": "print(\"Welcome to Syntax Meadow!\")",
       "expected_output": "Welcome to Syntax Meadow!",
-      "checks": [
-        "call:print"
-      ],
+      "checks": ["call:print"],
       "hints": [
-        "Python has a command to display text.",
-        "Use print().",
-        "Put the message inside quotation marks and parentheses."
+        "Python has a command to display text.\n",
+        "Use print().\n",
+        "Put the greeting inside quotation marks.\n"
       ]
     },
     {
       "id": 2,
       "name": "The Baker's Flour",
-      "npc": "Mira",
+      "npc": "Rowan",
+      "location": "At the bakery on the east side of the village.",
       "concept": "variables",
-      "notleveled": "To Help Mira you have to help Pip first.",
-      "story": "Mira needs 3 bags of flour for her bread. Help her store the amount in a variable so she doesn't forget it.",
-      "lesson": "Variables store information. Give a variable a name and assign a value using =.",
+      "notleveled": "Help Pip at the village entrance before talking to Rowan at the bakery.",
+      "story": "Rowan needs three bags of flour to bake bread. Help her record the amount so she can check it later.",
+      "lesson": "A variable stores a value. Use = to assign a value to a variable, then use its name to read that value.",
       "example": "flour = 3\nprint(flour)",
-      "objective": "Create a variable called flour, store 3 in it, and print it.",
+      "objective": "Create a variable called flour, store 3 in it, and print its value.",
       "starter_code": "# Store the amount of flour\n\n# Print the amount\n",
       "solution": "flour = 3\nprint(flour)",
       "expected_output": "3",
-      "checks": [
-        "variable:flour"
-      ],
+      "checks": ["variable:flour"],
       "hints": [
-        "Variables store information.",
-        "Name the variable flour.",
-        "Assign 3 to it, then print it."
+        "Use a variable to store the number of bags.\n",
+        "Name the variable flour.\n",
+        "Assign 3 to flour, then use print(flour).\n"
       ]
     },
     {
       "id": 3,
       "name": "The Merchant's Calculator",
-      "npc": "Rowan",
+      "npc": "Mira",
+      "location": "At the potion shop on the west side of the village.",
       "concept": "arithmetic",
-      "notleveled": "To Help Rowan you have to help Mira first.",
-      "story": "Rowan is selling potions but his calculator is broken. Two potions cost 7 coins each. Help him calculate the total.",
-      "lesson": "Python can do math. Use + for addition, - for subtraction, * for multiplication, and / for division.",
+      "notleveled": "Help Rowan at the bakery before talking to Mira at the potion shop.",
+      "story": "Mira's calculator is broken. A customer wants two potions, and each potion costs seven coins. Help Mira work out the total.",
+      "lesson": "Python uses + to add, - to subtract, * to multiply, and / to divide.",
       "example": "print(3 * 2)",
-      "objective": "Calculate and print the cost of 2 potions costing 7 coins each.",
-      "starter_code": "potion_price = 7\npotion_count = 2\n\n# Calculate the total\n",
+      "objective": "Calculate and print the total cost of two potions at seven coins each.",
+      "starter_code": "potion_price = 7\npotion_count = 2\n\n# Calculate and print the total\n",
       "solution": "potion_price = 7\npotion_count = 2\ntotal = potion_price * potion_count\nprint(total)",
       "expected_output": "14",
-      "checks": [
-        "operator:*"
-      ],
+      "checks": ["operator:*"],
       "hints": [
-        "You know the price of one potion and how many are being bought.",
-        "Use multiplication to calculate the total.",
-        "Multiply potion_price by potion_count and print the result."
+        "Each potion costs the same amount.\n",
+        "Use * to multiply the price by the number of potions.\n",
+        "Print the result of potion_price * potion_count.\n"
       ]
     },
     {
       "id": 4,
       "name": "The Farmer's Seeds",
       "npc": "Finn",
+      "location": "At the farm southeast of the village.",
       "concept": "variables_and_multiplication",
-      "notleveled": "To Help Finn you have to help Rowan first.",
-      "story": "Finn is preparing his fields. He has 4 fields and needs 3 seeds for each. Help him calculate the total number of seeds.",
-      "lesson": "You can use variables together in calculations. Python uses the values stored in variables to calculate the result.",
-      "example": "fields = 2\nseeds_per_field = 3\nprint(fields * seeds_per_field)",
-      "objective": "Calculate how many seeds Finn needs for 4 fields with 3 seeds each.",
+      "notleveled": "Help Mira at the potion shop before talking to Finn at the farm.",
+      "story": "Finn has four fields to plant. Each field needs three seeds. Help him calculate how many seeds to bring.",
+      "lesson": "You can use variables in a calculation and store the result in another variable.",
+      "example": "fields = 2\nseeds_per_field = 3\ntotal_seeds = fields * seeds_per_field\nprint(total_seeds)",
+      "objective": "Use the two variables to calculate and print the total number of seeds Finn needs.",
       "starter_code": "fields = 4\nseeds_per_field = 3\n\n# Calculate the total seeds\n\n# Print the result\n",
       "solution": "fields = 4\nseeds_per_field = 3\ntotal_seeds = fields * seeds_per_field\nprint(total_seeds)",
       "expected_output": "12",
-      "checks": [
-        "operator:*"
-      ],
+      "checks": ["operator:*"],
       "hints": [
-        "Each field needs 3 seeds.",
-        "You have 4 fields.",
-        "Multiply the number of fields by the seeds needed per field."
+        "Each field needs three seeds.\n",
+        "Use the fields and seeds_per_field variables.\n",
+        "Multiply the two variables and print the result.\n"
       ]
     },
     {
       "id": 5,
-      "name": "The Locked Gate",
-      "npc": "Brin",
-      "concept": "if_else",
-      "notleveled": "To Help Brin you have to help Finn first.",
-      "story": "Brin the guard needs help with his gate. It should only open for travelers with at least 5 badges. A traveler currently has 3.",
-      "lesson": "Python can make decisions using if and else. A condition is checked, and Python runs the matching code block.",
-      "example": "badges = 5\nif badges >= 5:\n    print(\"Gate opened!\")\nelse:\n    print(\"Gate closed!\")",
-      "objective": "Print Gate opened! if the traveler has at least 5 badges. Otherwise, print Gate closed!",
-      "starter_code": "badges = 3\n\n# Check the badges\n",
-      "solution": "badges = 3\nif badges >= 5:\n    print(\"Gate opened!\")\nelse:\n    print(\"Gate closed!\")",
-      "expected_output": "Gate closed!",
-      "checks": [
-        "if",
-        "else"
-      ],
+      "name": "Dot's Bait Box",
+      "npc": "Dot",
+      "location": "By the lake southwest of the village.",
+      "concept": "for_loops",
+      "notleveled": "Help Finn at the farm before talking to Dot at the lake.",
+      "story": "Dot wants to go fishing, but he has trouble counting the bait left in his box. Help him count the bait in all five compartments before he casts again.",
+      "lesson": "A for loop with range(5) gives you the indexes 0 through 4. Use bait[i] to read the amount in compartment i and add it to a running total.",
+      "example": "bait = [1, 3]\ntotal = 0\nfor i in range(2):\n    total += bait[i]\nprint(total)",
+      "objective": "Use a for loop with range(5) to add up the bait in all five compartments. Print the total once after the loop.",
+      "starter_code": "bait = [2, 1, 0, 3, 2]\ntotal = 0\n\n# Add the bait from each compartment to total.\n\n# Print the total after the loop.\n",
+      "solution": "bait = [2, 1, 0, 3, 2]\ntotal = 0\nfor i in range(5):\n    total += bait[i]\nprint(total)",
+      "expected_output": "8",
+      "checks": ["for_loop", "call:range"],
       "hints": [
-        "Use if to check the number of badges.",
-        "The gate requires 5 or more badges.",
-        "Use >= to check whether the number is at least 5.",
-        "Use else for when the traveler has fewer badges."
+        "There are five compartments. Start with for i in range(5):\n",
+        "Inside the loop, use total += bait[i].\n",
+        "Put print(total) after the loop, without indentation.\n"
       ]
     },
     {
       "id": 6,
-      "name": "The Delivery Robot",
-      "npc": "Dot",
-      "concept": "for_loops",
-      "notleveled": "To Help Dot you have to help Brin first.",
-      "story": "Dot the delivery robot needs to walk 5 steps to deliver a package. Its movement program is broken. Help it repeat the walking command.",
-      "lesson": "A for loop repeats instructions. range(5) makes the loop run 5 times.",
-      "example": "for step in range(5):\n    print(\"Walking...\")",
-      "objective": "Print Walking... 5 times using a loop, then print Delivery complete! once.",
-      "starter_code": "# Make Dot walk 5 steps\n\n# Print the completion message\n",
-      "solution": "for step in range(5):\n    print(\"Walking...\")\nprint(\"Delivery complete!\")",
-      "expected_output": "Walking...\nWalking...\nWalking...\nWalking...\nWalking...\nDelivery complete!",
-      "checks": [
-        "for_loop"
-      ],
+      "name": "The Locked Gate",
+      "npc": "Brin",
+      "location": "At the north gate.",
+      "concept": "if_else",
+      "notleveled": "Help Dot at the lake before talking to Brin at the north gate.",
+      "story": "Brin's gate should open for travelers with at least six badges. The traveler at the gate has exactly six, but the gate is still closed. Help Brin fix the badge check.",
+      "lesson": "An if statement runs its block when the condition is true. The else block runs when the condition is false. Use >= to check whether a number is greater than or equal to another number.",
+      "example": "badges = 5\nif badges >= 6:\n    print(\"Gate opened!\")\nelse:\n    print(\"Gate closed!\")",
+      "objective": "Print 'Gate opened!' if the traveler has at least six badges. Otherwise, print 'Gate closed!'",
+      "starter_code": "badges = 6\n\n# Check whether the traveler has enough badges.\n",
+      "solution": "badges = 6\nif badges >= 6:\n    print(\"Gate opened!\")\nelse:\n    print(\"Gate closed!\")",
+      "expected_output": "Gate opened!",
+      "checks": ["if", "else"],
       "hints": [
-        "You need to repeat an instruction.",
-        "Use a for loop.",
-        "range(5) repeats 5 times.",
-        "Indent the walking command inside the loop. The completion message belongs outside."
+        "Use if to check how many badges the traveler has.\n",
+        "Use badges >= 6 so that exactly six badges are enough.\n",
+        "Use else to print 'Gate closed!' when the traveler has fewer than six badges.\n"
       ]
     }
   ]

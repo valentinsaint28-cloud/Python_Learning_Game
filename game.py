@@ -13,7 +13,7 @@ class Game:
 
     def __init__(self):
         self.base_dir = BASE_DIR
-        self.screen = pygame.display.set_mode((800, 600))
+        self.screen = pygame.display.set_mode((800, 600), pygame.SCALED)
         pygame.display.set_caption("Python Learning Game")
         self.clock = pygame.time.Clock()
         self.running = True
@@ -26,6 +26,10 @@ class Game:
         self.states = []
         self.push_state(ExploringState(self))
 
+        pygame.mixer.init()  # souvent déjà fait par pygame.init()
+        pygame.mixer.music.load("assets/music/theme.mp3")
+        pygame.mixer.music.set_volume(0.05)   # 0.0 à 1.0
+        pygame.mixer.music.play(-1) 
     # ---------- data ----------
     def load_tasks(self):
         with open(self.base_dir / "tasks.json", encoding="utf-8") as f:
@@ -67,6 +71,7 @@ class Game:
             start -= 1
         for state in self.states[start:]:
             state.draw(self.screen)
+
 
     def run(self):
         while self.running and self.states:

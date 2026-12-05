@@ -18,25 +18,36 @@ class PypadState(State):
         screen = game.screen
         assets = game.base_dir / "assets" / "pypad"  # not Path(__file__): this file is in states/
 
-        load = lambda name: pygame.image.load(str(assets / name)).convert_alpha()
+        self.panel = pygame.Rect(0, 0, 775, 400)
+        self.panel.center = screen.get_rect().center
+
+        def load(name):
+            image = pygame.image.load(str(assets / name)).convert_alpha()
+            return pygame.transform.scale(image, self.panel.size)
+
         self.bg = load("bg.webp")
         self.code_bg = load("code_screen.webp")
         self.output_bg = load("output_screen.webp")
         self.close_bg = load("close_btn.webp")
         self.run_bg = load("run_btn.webp")
 
-        self.panel = pygame.Rect(0, 0, 550, 400)
-        self.panel.center = screen.get_rect().center
-
         self.close_button = self.close_bg.get_bounding_rect(min_alpha=128).move(self.panel.topleft)
         self.run_button = self.run_bg.get_bounding_rect(min_alpha=128).move(self.panel.topleft)
 
-        self.code_rect = pygame.Rect(0, 0, 200, 275)
-        self.code_rect.midbottom = (self.panel.x + 134, self.panel.y + 357)
+        scale_x = self.panel.width / 550
+        text_width = round(200 * scale_x)
 
-        # Output area: adjust these numbers to match output_screen.webp
-        self.output_rect = pygame.Rect(0, 0, 200, 275)
-        self.output_rect.midbottom = (self.panel.x + 416, self.panel.y + 357)
+        self.code_rect = pygame.Rect(0, 0, text_width, 275)
+        self.code_rect.midbottom = (
+            self.panel.left + round(134 * scale_x),
+            self.panel.top + 357,
+        )
+
+        self.output_rect = pygame.Rect(0, 0, text_width, 275)
+        self.output_rect.midbottom = (
+            self.panel.left + round(416 * scale_x),
+            self.panel.top + 357,
+        )
 
         font_path = str("assets/PixelFont.ttf")
         font = pygame.font.Font(font_path, 24)
@@ -45,7 +56,7 @@ class PypadState(State):
         self.title = font.render("PyPad", True, (255, 255, 255))
         self.close_text = font.render("X", True, (255, 255, 255))
         self.run_text = font.render("Run Code", True, (255, 255, 255))
-        self.title_rect = self.title.get_rect(center=(self.panel.x + 85, self.panel.y + 25))
+        self.title_rect = self.title.get_rect(center=(self.panel.left + round(85 * scale_x), self.panel.top + 25))
 
         self.editor = CodeEditor(self.code_rect, self.code_font)
         self.editor.text = task["starter_code"]
@@ -66,7 +77,25 @@ class PypadState(State):
 
         if result.ok:
             self.game.completed.add(self.task["id"])
-            self.output = result.output + "\nCorrect! Close PyPad to continue."
+
+            next_task = next(
+                (
+                    self.game.tasks[task_id]
+                    for task_id in sorted(self.game.tasks)
+                    if task_id not in self.game.completed
+                ),
+                None,
+            )
+
+            lines = [result.output.rstrip(), "\nCorrect!\n"]
+
+            if next_task is None:
+                lines.append("All tasks complete! Go through the north gate.")
+            else:
+                lines.append(f"Next: Talk to {next_task['npc']}.")
+                lines.append(next_task.get("location", ""))
+
+            self.output = "\n".join(line for line in lines if line)
             return
 
         # Build a friendly error message
@@ -98,11 +127,18 @@ class PypadState(State):
                 self.game.pop_state()
             elif self.run_button.collidepoint(event.pos):
                 self.run_code()
+        elif (not self.show_lesson
+            and event.type == pygame.KEYDOWN
+            and event.key in (pygame.K_RETURN, pygame.K_KP_ENTER)
+            and event.mod & pygame.KMOD_CTRL
+            ):
+            self.run_code()
         elif not self.show_lesson:
             self.editor.handle_event(event)
 
     def update(self, dt):
-        pass
+        if not self.show_lesson:
+            self.editor.update()
 
     def draw(self, screen):
         screen.blit(self.overlay, (0, 0))

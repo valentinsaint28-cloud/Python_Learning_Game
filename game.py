@@ -13,7 +13,7 @@ class Game:
 
     def __init__(self):
         self.base_dir = BASE_DIR
-        self.screen = pygame.display.set_mode((800, 600))
+        self.screen = pygame.display.set_mode((800, 600), pygame.SCALED)
         pygame.display.set_caption("Python Learning Game")
         self.clock = pygame.time.Clock()
         self.running = True
@@ -71,6 +71,7 @@ class Game:
             start -= 1
         for state in self.states[start:]:
             state.draw(self.screen)
+
 
     def run(self):
         while self.running and self.states:

@@ -11,6 +11,9 @@ class CodeEditor:
         self.follow_cursor = True
         self.last_key_time = pygame.time.get_ticks()
 
+        self.repeat_event = None
+        self.next_repeat = 0
+
     def _display_rows(self):
         rows = []
         offset = 0
@@ -53,7 +56,7 @@ class CodeEditor:
 
             self.cursor = min(start + self.preferred_column, end)
 
-    def handle_event(self, event):
+    def handle_event(self, event, *, repeating=False):
         if event.type == pygame.MOUSEWHEEL:
             self.first_row -= event.y * 3
             self.follow_cursor = False
@@ -63,6 +66,10 @@ class CodeEditor:
             return
 
         key = event.key
+        if not repeating and key in (pygame.K_DELETE, pygame.K_BACKSPACE):
+            self.repeat_event = event
+            self.next_repeat = pygame.time.get_ticks() + 400
+
         pos = self.cursor
 
         if key == pygame.K_UP:
@@ -82,6 +89,8 @@ class CodeEditor:
         else:
             if key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                 inserted = "\n"
+            elif key == pygame.K_TAB:
+                inserted = "    "
             elif event.unicode.isprintable():
                 inserted = event.unicode
             else:
@@ -95,6 +104,20 @@ class CodeEditor:
 
         self.follow_cursor = True
         self.last_key_time = pygame.time.get_ticks()
+
+    def update(self):
+        event = self.repeat_event
+        if event is None:
+            return
+
+        if not pygame.key.get_focused() or not pygame.key.get_pressed()[event.key]:
+            self.repeat_event = None
+            return
+
+        now = pygame.time.get_ticks()
+        if now >= self.next_repeat:
+            self.handle_event(event, repeating=True)
+            self.next_repeat = now + 50
 
     def draw(self, screen):
         rows = self._display_rows()

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="16" height="8" tilewidth="16" tileheight="16" infinite="0" nextlayerid="8" nextobjectid="25">
+ <tileset firstgid="1" source="wallsandfloor.tsx"/>
+ <tileset firstgid="177" source="elements.tsx"/>
+ <tileset firstgid="555" source="Rowan.tsx"/>
+ <tileset firstgid="559" source="Mira.tsx"/>
+ <layer id="1" name="Background" class="bg" width="16" height="8">
+  <data encoding="csv">
+70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,
+81,81,81,81,81,81,81,81,81,81,81,81,81,81,81,81,
+104,104,105,106,115,115,104,107,104,104,104,104,104,105,106,117,
+115,104,105,107,104,105,106,115,115,115,115,115,107,105,106,117,
+104,105,104,115,104,105,106,104,105,106,104,104,104,105,106,117,
+104,104,115,115,104,104,104,107,105,106,115,107,105,106,106,106,
+104,107,115,116,107,107,115,115,116,117,106,107,106,106,107,117,
+115,115,116,117,116,117,117,117,117,117,117,117,117,117,107,117
+</data>
+ </layer>
+ <layer id="3" name="Decoration_bg" class="bg" width="16" height="8">
+  <data encoding="csv">
+262,263,264,265,108,109,0,315,369,315,108,109,0,0,108,109,
+276,277,278,279,119,120,0,283,284,285,119,120,0,559,560,120,
+290,291,292,293,0,243,244,297,298,299,0,0,0,561,562,0,
+304,305,306,307,0,0,0,0,0,0,0,0,0,130,130,130,
+0,0,410,411,411,411,411,411,411,411,411,411,411,411,412,130,
+0,0,424,439,439,439,439,439,439,439,439,439,439,439,426,0,
+0,0,452,439,439,439,439,439,439,439,439,439,439,439,440,0,
+0,0,466,467,467,467,467,467,467,467,467,467,480,481,482,483
+</data>
+ </layer>
+ <layer id="6" name="Decoration2_bg" width="16" height="8">
+  <data encoding="csv">
+0,539,521,0,0,0,0,502,503,500,0,0,0,0,0,0,
+0,0,0,237,238,229,230,516,517,514,0,0,0,0,0,0,
+0,0,0,251,252,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,325,326,327,328,329,0,0,239,240,0,0,0,0,0,
+0,0,339,340,341,342,343,0,0,253,254,0,0,0,0,0,
+0,0,0,354,355,356,0,0,0,0,0,0,467,0,0,0
+</data>
+ </layer>
+ <layer id="7" name="Player" width="16" height="8">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="4" name="Decoration_fg" class="fg" width="16" height="8">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,108,109,
+0,0,0,0,0,0,0,0,0,0,315,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,130,130,0,
+0,0,311,312,313,314,315,0,0,225,226,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,413,0,0,413,413,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,428,0,0,0
+</data>
+ </layer>
+ <objectgroup id="5" name="Object">
+  <object id="1" name="alchemy_counter" x="208" y="31" width="48" height="32">
+   <properties>
+    <property name="depth" value="bg"/>
+    <property name="repair_sheet" value="assets/tasks_png/alchemy_counter.png"/>
+    <property name="task_id" type="int" value="3"/>
+   </properties>
+  </object>
+  <object id="4" type="collision" x="53.75" y="82.0565" width="37.25" height="26.4435">
+   <capsule/>
+  </object>
+  <object id="5" type="collision" x="208" y="32" width="48" height="32"/>
+  <object id="6" type="collision" x="66.75" y="76.9774" width="10.75" height="42.0453"/>
+  <object id="8" type="collision" x="41" y="80.3942" width="63" height="30.9771"/>
+  <object id="9" type="collision" x="54" y="94.5" width="36.75" height="17.5"/>
+  <object id="10" type="collision" x="-0.25" y="0" width="55.75" height="54.25"/>
+  <object id="11" type="collision" x="54.75" y="-1.5" width="101.25" height="45"/>
+  <object id="12" type="collision" x="146" y="80" width="30" height="25"/>
+  <object id="13" type="collision" x="156.5" y="1" width="99.5" height="30.25"/>
+  <object id="16" name="Mira" type="npc" x="232" y="63.3333">
+   <properties>
+    <property name="task_id" type="int" value="3"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="19" name="exit_house" x="208.888" y="110.996" width="30.2241" height="16.6754"/>
+  <object id="20" name="spawn" x="225.333" y="98">
+   <point/>
+  </object>
+  <object id="22" type="collision" x="256.25" y="-0.75" width="16" height="129"/>
+  <object id="23" type="collision" x="0" y="127.667" width="255.667" height="22.3333"/>
+  <object id="24" type="collision" x="-18.6667" y="-0.333333" width="19.3333" height="138"/>
+ </objectgroup>
+</map>

@@ -8,7 +8,7 @@ A small top-down adventure that teaches Python basics. Explore **Syntax Meadow**
 
 1. Install the requirements:
    ```
-   pip install pygame pytmx pyscroll
+   pip install -r "requirements.txt"
    ```
 2. Start the game by running the main file:
    ```
@@ -58,3 +58,20 @@ player.py          The player sprite
 ui.py              Shared drawing helpers
 states/            Game states: exploring, dialogue, pypad, task menu
 ```
+
+## Assets & Credits
+
+### Sprites & Graphics
+- Map tiles : https://craftpix.net/freebies/
+- Character sprite : https://kovcrewq41.itch.io/classic-rpg-walking-characters-vol1-free-sampler?download
+
+### Music & Sound
+- Music is made by Lou Lecam, a friend of the team.
+
+### Tutorials & Resources
+- Tutorial for Pygame : https://www.youtube.com/watch?v=ooITOxbYVTo
+
+### Libraries
+- [pygame](https://www.pygame.org): game framework
+- [pytmx](https://github.com/bitcraft/pytmx): loads maps created with the Tiled editor
+- [pyscroll](https://github.com/bitcraft/pyscroll): smooth scrolling for tile maps

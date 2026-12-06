@@ -28,7 +28,7 @@ class Game:
 
         pygame.mixer.init()  # souvent déjà fait par pygame.init()
         pygame.mixer.music.load("assets/music/theme.mp3")
-        pygame.mixer.music.set_volume(0.05)   # 0.0 à 1.0
+        pygame.mixer.music.set_volume(0.3)   # 0.0 à 1.0
         pygame.mixer.music.play(-1) 
     # ---------- data ----------
     def load_tasks(self):

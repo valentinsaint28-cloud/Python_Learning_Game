@@ -58,9 +58,3 @@ player.py          The player sprite
 ui.py              Shared drawing helpers
 states/            Game states: exploring, dialogue, pypad, task menu
 ```
-
-## Running the Tests
-
-```
-python -m unittest test_code_checker.py
-```

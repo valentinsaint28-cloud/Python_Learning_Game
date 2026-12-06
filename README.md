@@ -62,8 +62,10 @@ states/            Game states: exploring, dialogue, pypad, task menu
 ## Assets & Credits
 
 ### Sprites & Graphics
-- Map tiles : https://craftpix.net/freebies/
+- Map tiles : [https://craftpix.net/freebies/](https://stealthix.itch.io/rpg-nature-tileset)
+- House tiles : https://bit.ly/3eYfpxl
 - Character sprite : https://kovcrewq41.itch.io/classic-rpg-walking-characters-vol1-free-sampler?download
+- Main player sprite : https://www.mediafire.com/file/v7qwnrk2m1c9pxv/Pygamon.zip/file
 
 ### Music & Sound
 - Music is made by Lou Lecam, a friend of the team.

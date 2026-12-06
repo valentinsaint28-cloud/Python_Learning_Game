@@ -62,16 +62,16 @@ states/            Game states: exploring, dialogue, pypad, task menu
 ## Assets & Credits
 
 ### Sprites & Graphics
-- Map tiles : [https://craftpix.net/freebies/](https://stealthix.itch.io/rpg-nature-tileset)
-- House tiles : https://bit.ly/3eYfpxl
-- Characters sprites : https://kovcrewq41.itch.io/classic-rpg-walking-characters-vol1-free-sampler?download
-- Main player sprite : https://www.mediafire.com/file/v7qwnrk2m1c9pxv/Pygamon.zip/file
+- Map : [https://craftpix.net/freebies/](https://stealthix.itch.io/rpg-nature-tileset)
+- House : https://bit.ly/3eYfpxl
+- Npcs : https://kovcrewq41.itch.io/classic-rpg-walking-characters-vol1-free-sampler?download
+- Player : https://www.mediafire.com/file/v7qwnrk2m1c9pxv/Pygamon.zip/file
 
 ### Music & Sound
-- Music is made by Lou Lecam, a french friend of the team.
+- Music by Lou Lecam
 
 ### Tutorials & Resources
-- Tutorial for Pygame : https://www.youtube.com/watch?v=ooITOxbYVTo
+- Pygame : https://www.youtube.com/watch?v=ooITOxbYVTo
 
 ### Libraries
 - [pygame](https://www.pygame.org): game framework
